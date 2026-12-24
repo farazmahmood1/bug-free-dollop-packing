@@ -1,21 +1,20 @@
-import { direction } from "@/lib/lang";
-import { getLang, getT } from "@/lib/words";
+import { getT } from "@/lib/words";
 import Link from "@/components/Link";
 import { categories, hero, mainButton } from "@/content/site";
 import { Rise } from "./Rise";
 
 export async function Hero() {
   const t = await getT();
-  const left = direction(await getLang()) === "rtl"; // Urdu text starts on the right, so the box moves to the left
   return (
-    <section className="hero relative flex min-h-[max(100svh,26rem+96vw)] md:min-h-[max(100svh,38rem)] flex-col overflow-hidden bg-sand">
-      <picture>
-        <source media="(min-width: 768px)" srcSet={`/images/hero-box-desktop${left ? "-left" : ""}.jpg`} />
+    <section className="hero relative flex min-h-[max(100svh,28rem+96vw)] md:min-h-[max(100svh,38rem)] flex-col overflow-hidden bg-sand">
+      {/* Urdu text starts on the right, so the photo is mirrored. Remove the mirroring if the photo has words in it. */}
+      <picture className="absolute inset-0 rtl:-scale-x-100">
+        <source media="(min-width: 768px)" srcSet="/images/hero-desktop.jpg" />
         <img
-          src="/images/hero-box-mobile.jpg"
+          src="/images/hero-mobile.jpg"
           alt=""
           fetchPriority="high"
-          className="hero-photo absolute inset-0 size-full object-cover object-bottom md:object-right-bottom md:rtl:object-left-bottom"
+          className="hero-photo absolute inset-0 size-full object-cover object-bottom md:object-center"
         />
       </picture>
       <div className="wrap relative flex flex-1 flex-col justify-between gap-10 pt-28 pb-6 lg:pt-[9.4rem] lg:pb-11">
@@ -25,7 +24,7 @@ export async function Hero() {
           </h1>
           <div className="up-now mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-8">
             <Link href={mainButton.href} className="btn h-13 px-7">{t(mainButton.label)}</Link>
-            <p className="basis-full text-ink/80 sm:basis-auto">{t(hero.text)}</p>
+            <p className="max-w-56 basis-full text-ink/80 sm:max-w-40 sm:basis-auto">{t(hero.text)}</p>
           </div>
         </div>
         <ul className="grid grid-cols-3 gap-2.5 md:flex md:gap-4.5">

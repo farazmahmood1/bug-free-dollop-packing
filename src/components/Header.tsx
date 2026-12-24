@@ -96,7 +96,7 @@ export function Header() {
         <div className="ms-auto flex items-center gap-2.5">
           <Link
             href="/contact?for=sample"
-            className="me-4 hidden items-center gap-2 text-ink/70 transition-colors hover:text-ink min-[100rem]:flex"
+            className="me-4 hidden items-center gap-2 text-ink/70 transition-colors hover:text-ink min-[130rem]:flex"
           >
             <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
               <path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5zM3 6.5l7 3.5 7-3.5M10 10v7" strokeLinejoin="round" />

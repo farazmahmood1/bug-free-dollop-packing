@@ -72,7 +72,7 @@ export const steps = [
 export const cups = {
   title: "Cups and food packs",
   text: "For cafés, restaurants, bakeries and juice bars. All sizes, with your logo.",
-  image: "/images/hero-desktop.jpg",
+  image: "/images/sector-food-service.jpg",
   items: [
     { name: "Paper cups", href: "/shop/paper-cup", image: "/images/cut-cup.webp" },
     { name: "Burger boxes", href: "/shop/kraft-burger-box", image: "/images/cut-burger-box.jpg" },
